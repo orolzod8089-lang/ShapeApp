@@ -44,7 +44,7 @@ namespace ShapeApp
         {
             return new Pen(Color, 2);
         }
-
+        /// 
         protected Brush MakeFill()
         {
             return new SolidBrush(
