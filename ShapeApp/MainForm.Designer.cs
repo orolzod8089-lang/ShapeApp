@@ -30,15 +30,18 @@ namespace ShapeApp
             shapeMenuItem = new ToolStripMenuItem();
             lineMenuItem = new ToolStripMenuItem();
             toolStripSeparator1 = new ToolStripSeparator();
-            clearMenuItem = new ToolStripMenuItem();
             тэгшӨнцөгтToolStripMenuItem = new ToolStripMenuItem();
             дугуйToolStripMenuItem = new ToolStripMenuItem();
             pieToolStripMenuItem = new ToolStripMenuItem();
             олонӨнцөгтToolStripMenuItem = new ToolStripMenuItem();
             муруйToolStripMenuItem = new ToolStripMenuItem();
+            clearMenuItem = new ToolStripMenuItem();
             canvas = new PictureBox();
+            pictureBoxDiagram = new PictureBox();
+            btnDiagram = new Button();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)canvas).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxDiagram).BeginInit();
             SuspendLayout();
             // 
             // menuStrip1
@@ -68,13 +71,6 @@ namespace ShapeApp
             // 
             toolStripSeparator1.Name = "toolStripSeparator1";
             toolStripSeparator1.Size = new Size(178, 6);
-            // 
-            // clearMenuItem
-            // 
-            clearMenuItem.Name = "clearMenuItem";
-            clearMenuItem.Size = new Size(181, 26);
-            clearMenuItem.Text = "Цэвэрлэх";
-            clearMenuItem.Click += clearMenuItem_Click;
             // 
             // тэгшӨнцөгтToolStripMenuItem
             // 
@@ -111,6 +107,13 @@ namespace ShapeApp
             муруйToolStripMenuItem.Text = "Муруй";
             муруйToolStripMenuItem.Click += муруйToolStripMenuItem_Click;
             // 
+            // clearMenuItem
+            // 
+            clearMenuItem.Name = "clearMenuItem";
+            clearMenuItem.Size = new Size(181, 26);
+            clearMenuItem.Text = "Цэвэрлэх";
+            clearMenuItem.Click += clearMenuItem_Click;
+            // 
             // canvas
             // 
             canvas.BackColor = Color.White;
@@ -120,14 +123,39 @@ namespace ShapeApp
             canvas.Size = new Size(800, 422);
             canvas.TabIndex = 1;
             canvas.TabStop = false;
+            canvas.Click += canvas_Click;
             canvas.Paint += canvas_Paint;
             canvas.Resize += canvas_Resize;
+            // 
+            // pictureBoxDiagram
+            // 
+            pictureBoxDiagram.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            pictureBoxDiagram.Image = Properties.Resources.ClassDiagram;
+            pictureBoxDiagram.Location = new Point(443, 192);
+            pictureBoxDiagram.Name = "pictureBoxDiagram";
+            pictureBoxDiagram.Size = new Size(345, 246);
+            pictureBoxDiagram.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBoxDiagram.TabIndex = 3;
+            pictureBoxDiagram.TabStop = false;
+            pictureBoxDiagram.Visible = false;
+            // 
+            // btnDiagram
+            // 
+            btnDiagram.Location = new Point(42, 393);
+            btnDiagram.Name = "btnDiagram";
+            btnDiagram.Size = new Size(127, 29);
+            btnDiagram.TabIndex = 4;
+            btnDiagram.Text = "UML диаграмм";
+            btnDiagram.UseVisualStyleBackColor = true;
+            btnDiagram.Click += btnDiagram_Click;
             // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnDiagram);
+            Controls.Add(pictureBoxDiagram);
             Controls.Add(canvas);
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
@@ -136,6 +164,7 @@ namespace ShapeApp
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)canvas).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxDiagram).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -145,5 +174,7 @@ namespace ShapeApp
         private ToolStripMenuItem pieToolStripMenuItem;
         private ToolStripMenuItem олонӨнцөгтToolStripMenuItem;
         private ToolStripMenuItem муруйToolStripMenuItem;
+        private PictureBox pictureBoxDiagram;
+        private Button btnDiagram;
     }
 }

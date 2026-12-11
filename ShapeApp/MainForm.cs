@@ -95,5 +95,20 @@ namespace ShapeApp
         {
             AddShape((b, c) => new CurveShape(b, c));
         }
+
+        private void canvas_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnDiagram_Click(object sender, EventArgs e)
+        {
+            pictureBoxDiagram.Visible = !pictureBoxDiagram.Visible;
+
+            if (pictureBoxDiagram.Visible)
+            {
+                pictureBoxDiagram.BringToFront();
+            }
+        }
     }
 }
